@@ -29,7 +29,13 @@ export default function About() {
 
           {!photoLoaded && (
             <div className="avatar-card">
-              <div className="avatar-badge">{personalInfo.initials}</div>
+              <div className="avatar-badge">
+                <img
+                  src="./logo-icon-transparent.png"
+                  alt={personalInfo.name}
+                  className="avatar-logo-emblem"
+                />
+              </div>
               <div className="avatar-name">{personalInfo.name}</div>
               <div className="avatar-role">Full Stack & QA Lead</div>
             </div>

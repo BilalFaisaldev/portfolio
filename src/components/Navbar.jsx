@@ -10,6 +10,11 @@ export default function Navbar({ onOpenTerminal }) {
   return (
     <nav className="site-navbar">
       <a href="#home" className="logo-badge" onClick={closeMenu}>
+        <img
+          src="./logo-icon-transparent.png"
+          alt="BF Logo"
+          className="nav-brand-logo"
+        />
         {personalInfo.initials} <span>( )</span>
       </a>
 

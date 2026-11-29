@@ -157,6 +157,19 @@ nav.site-navbar {
   color: var(--accent2);
 }
 
+.nav-brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.45));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.logo-badge:hover .nav-brand-logo {
+  transform: scale(1.1) rotate(-4deg);
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.8));
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -958,6 +971,13 @@ section {
   z-index: 1;
 }
 
+.avatar-logo-emblem {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.85));
+}
+
 .avatar-name {
   font-family: 'Syncopate', sans-serif;
   font-size: 1.1rem;
@@ -1223,6 +1243,33 @@ footer {
   color: #666;
   font-size: 0.85rem;
   line-height: 1.8;
+}
+
+.footer-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  padding: 0.4rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.footer-brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+}
+
+.footer-brand-name {
+  font-family: 'Syncopate', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: #fff;
 }
 
 /* Floating Back to Top Button */

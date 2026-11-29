@@ -20,6 +20,16 @@ export default function Footer() {
   return (
     <>
       <footer>
+        <div className="footer-brand-badge">
+          <img
+            src="./logo-icon-transparent.png"
+            alt="BF"
+            className="footer-brand-logo"
+          />
+          <span className="footer-brand-name">
+            {personalInfo.initials} <span style={{ color: 'var(--accent2)' }}>( )</span>
+          </span>
+        </div>
         <p>
           Architected & Engineered by {personalInfo.name} // {personalInfo.primaryTitle}
         </p>
