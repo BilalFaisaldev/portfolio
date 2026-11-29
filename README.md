@@ -9,15 +9,16 @@ Production portfolio site for **Muhammad Bilal Faisal** — Full Stack Web Devel
 
 ## Verified Project Showcase
 
-1. **DropBeam** — High-speed local Wi-Fi sharing and live clipboard utility (`https://dropbeem.onrender.com/`).
-2. **Omar Digital Solutions (ODS)** — EdTech platform landing page and course directory (`https://ods-courses.vercel.app/`).
-3. **NOVA AI Assistant** — Voice AI assistant prototype powered by Gemini API.
-4. **LuxuryStay HMS** — Commercial hotel management suite deployed on Google Cloud Run (`https://luxurystay-hms-103758282821.asia-southeast1.run.app/`).
-5. **Hinglish Audio Transcriber** — Romanized Urdu/Hindi speech intelligence system.
-6. **InstaPDF** — In-browser zero-server PDF studio (`https://instapdf.netlify.app/`).
-7. **PNG to WebP Converter** — Client-side high-efficiency WebP image optimizer (`https://png-to-webp-converter-lrwt.vercel.app/`).
-8. **2048 Cyber Dark Edition** — Responsive web arcade puzzle game.
-9. **Code Creative Suite** — Enterprise client delivery and automated testing architectures.
+1. **SyncScope** — Production B2B SaaS client portal and scope protection platform (`https://www.syncscope.site`).
+2. **DropBeam** — High-speed local Wi-Fi sharing and live clipboard utility (`https://dropbeem.onrender.com/`).
+3. **Omar Digital Solutions (ODS)** — EdTech platform landing page and course directory (`https://ods-courses.vercel.app/`).
+4. **NOVA AI Assistant** — Voice AI assistant prototype powered by Gemini API.
+5. **LuxuryStay HMS** — Commercial hotel management suite deployed on Google Cloud Run (`https://luxurystay-hms-103758282821.asia-southeast1.run.app/`).
+6. **Hinglish Audio Transcriber** — Romanized Urdu/Hindi speech intelligence system.
+7. **InstaPDF** — In-browser zero-server PDF studio (`https://instapdf.netlify.app/`).
+8. **PNG to WebP Converter** — Client-side high-efficiency WebP image optimizer (`https://png-to-webp-converter-lrwt.vercel.app/`).
+9. **2048 Cyber Dark Edition** — Responsive web arcade puzzle game.
+10. **Code Creative Suite** — Enterprise client delivery and automated testing architectures.
 
 ## Quality Assurance & Verification
 

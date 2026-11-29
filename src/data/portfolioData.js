@@ -78,13 +78,13 @@ export const personalInfo = {
 
 /**
  * Honest, verifiable statistics
- * 1. Experience: 3+ [OWNER_TO_CONFIRM]
- * 2. Projects: Exactly 9 projects displayed on this site
+ * 1. Experience: 2+ Years Commercial Exp
+ * 2. Projects: Exactly 10 projects displayed on this site
  * 3. QA: 100% test coverage focus (replaces unverified claims)
  */
 export const stats = [
   { value: centralConfig.EXPERIENCE_VALUE, label: centralConfig.EXPERIENCE_LABEL },
-  { value: "9", label: "Production & Client Projects" },
+  { value: "10", label: "Production & Client Projects" },
   { value: "100%", label: "QA Test Coverage Focus" },
 ];
 
@@ -97,13 +97,26 @@ export const projectCategories = [
 ];
 
 /**
- * All 9 Production Projects
+ * All 10 Production & Client Projects
  * All links verified live (logged-out guest sessions):
  * - Dead links and 404s removed
  * - Private repos unlinked
  * - Real verified live demos added
  */
 export const projects = [
+  {
+    id: "syncscope",
+    title: "SyncScope — Client Portal & Scope Protection Platform",
+    category: "Full Stack & MERN",
+    description:
+      "Production B2B SaaS client portal eliminating agency scope creep with real-time milestone sign-offs, legal SHA-256 cryptographic e-signatures, automated billing, and passwordless magic link client access.",
+    tech: ["Next.js 14", "TypeScript", "Node.js", "Clerk Auth", "SHA-256 E-Sign", "Stripe Billing", "TailwindCSS"],
+    metric: "B2B SaaS",
+    metricLabel: "Scope Protection",
+    liveUrl: "https://www.syncscope.site",
+    githubUrl: null, // Commercial SaaS platform (Private Repository)
+    featured: true,
+  },
   {
     id: "dropbeam",
     title: "DropBeam — Instant Wi-Fi Sharing & Live Clipboard",
