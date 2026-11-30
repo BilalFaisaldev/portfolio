@@ -19,6 +19,21 @@ app.use(express.static(path.join(__dirname, 'dist')));
 // In-memory inquiry storage for demonstration / contact logging
 const inquiries = [];
 
+// API: Get Inquiries (Admin)
+app.get('/api/inquiries', (req, res) => {
+  res.json({ success: true, count: inquiries.length, inquiries });
+});
+
+// API: Delete Inquiry (Admin)
+app.delete('/api/inquiries/:id', (req, res) => {
+  const index = inquiries.findIndex((i) => i.id === req.params.id);
+  if (index !== -1) {
+    inquiries.splice(index, 1);
+    return res.json({ success: true, message: 'Inquiry deleted' });
+  }
+  res.status(404).json({ success: false, error: 'Inquiry not found' });
+});
+
 // API: Health & Server Telemetry
 app.get('/api/status', (req, res) => {
   res.json({

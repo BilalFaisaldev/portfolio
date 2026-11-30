@@ -1,7 +1,8 @@
 import React from 'react';
-import { journey } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 
 export default function Journey() {
+  const { journey } = useData();
   return (
     <section id="journey">
       <h2 className="section-title">

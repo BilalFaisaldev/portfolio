@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { projects, projectCategories } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 import { ExternalLink, Github, Search } from 'lucide-react';
 
 export default function Projects() {
+  const { projects, projectCategories } = useData();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
 

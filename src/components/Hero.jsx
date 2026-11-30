@@ -1,9 +1,10 @@
 import React from 'react';
-import { personalInfo, stats } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 import ThreeCanvas from './ThreeCanvas';
 import { Github, Phone, Mail, MapPin, FileText, Instagram } from 'lucide-react';
 
 export default function Hero() {
+  const { personalInfo, stats } = useData();
   return (
     <section className="hero" id="home">
       <div className="ambient-light" />

@@ -1,7 +1,8 @@
 import React from 'react';
-import { capabilities } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 
 export default function Capabilities() {
+  const { capabilities } = useData();
   return (
     <section id="capabilities">
       <h2 className="section-title">

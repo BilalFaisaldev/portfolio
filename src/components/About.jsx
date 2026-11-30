@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { personalInfo, stats } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 
 export default function About() {
+  const { personalInfo, stats } = useData();
   const [photoLoaded, setPhotoLoaded] = useState(false);
 
   return (
@@ -12,22 +13,24 @@ export default function About() {
 
       <div className="about-content">
         <figure className="about-photo">
-          <img
-            src="bilal.jpg"
-            alt={personalInfo.name}
-            style={{
-              display: photoLoaded ? 'block' : 'none',
-              width: '100%',
-              aspectRatio: '4 / 5',
-              objectFit: 'cover',
-              borderRadius: '20px',
-              border: '1px solid var(--border)',
-            }}
-            onLoad={() => setPhotoLoaded(true)}
-            onError={() => setPhotoLoaded(false)}
-          />
+          {personalInfo.photo ? (
+            <img
+              src={personalInfo.photo}
+              alt={personalInfo.name}
+              style={{
+                display: photoLoaded ? 'block' : 'none',
+                width: '100%',
+                aspectRatio: '4 / 5',
+                objectFit: 'cover',
+                borderRadius: '20px',
+                border: '1px solid var(--border)',
+              }}
+              onLoad={() => setPhotoLoaded(true)}
+              onError={() => setPhotoLoaded(false)}
+            />
+          ) : null}
 
-          {!photoLoaded && (
+          {(!photoLoaded || !personalInfo.photo) && (
             <div className="avatar-card">
               <div className="avatar-badge">
                 <img

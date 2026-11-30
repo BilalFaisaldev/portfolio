@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { personalInfo } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 import { Terminal, FileDown, Menu, X } from 'lucide-react';
 
 export default function Navbar({ onOpenTerminal }) {
+  const { personalInfo } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const closeMenu = () => setMobileMenuOpen(false);

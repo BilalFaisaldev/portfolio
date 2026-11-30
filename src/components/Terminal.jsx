@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { personalInfo, projects, capabilities, journey } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 
 export default function TerminalModal({ isOpen, onClose }) {
+  const { personalInfo, projects, capabilities, journey, setIsAdminOpen } = useData();
   const [history, setHistory] = useState([
     {
       type: 'system',
@@ -134,6 +135,11 @@ WhatsApp desk:    ${personalInfo.phone}`;
       case 'exit':
         onClose();
         return;
+
+      case 'admin':
+        setIsAdminOpen(true);
+        output = 'Opening MBF Command Center Admin CMS... [Press ESC or click close to exit]';
+        break;
 
       default:
         output = `Command not recognized: '${trimmed}'. Type 'help' for valid commands.`;

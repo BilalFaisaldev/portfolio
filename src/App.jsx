@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DataProvider } from './context/DataContext';
 import CustomCursor from './components/CustomCursor';
 import BackgroundLayer from './components/BackgroundLayer';
 import Navbar from './components/Navbar';
@@ -11,12 +12,13 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import TerminalModal from './components/Terminal';
+import AdminModal from './components/Admin/AdminModal';
 
 export default function App() {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
   return (
-    <>
+    <DataProvider>
       <CustomCursor />
       <BackgroundLayer />
       <Navbar onOpenTerminal={() => setIsTerminalOpen(true)} />
@@ -37,6 +39,8 @@ export default function App() {
         isOpen={isTerminalOpen}
         onClose={() => setIsTerminalOpen(false)}
       />
-    </>
+
+      <AdminModal />
+    </DataProvider>
   );
 }

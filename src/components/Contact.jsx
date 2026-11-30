@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { personalInfo } from '../data/portfolioData';
+import { useData } from '../context/DataContext';
 import { Mail, MessageCircle, FileDown, Copy, Check, Send, Instagram } from 'lucide-react';
 
 export default function Contact() {
+  const { personalInfo, addInquiry } = useData();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -60,6 +61,16 @@ export default function Contact() {
 
     setIsSubmitting(true);
     setStatus({ type: '', message: '' });
+
+    // Log inquiry for Admin Panel
+    if (addInquiry) {
+      addInquiry({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      });
+    }
 
     // If an external form submission endpoint is configured (e.g. Formspree / FormSubmit)
     if (personalInfo.formEndpoint) {

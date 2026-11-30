@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { ArrowUp, Lock } from 'lucide-react';
+import { useData } from '../context/DataContext';
 
 export default function Footer() {
+  const { personalInfo, setIsAdminOpen } = useData();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -39,6 +40,17 @@ export default function Footer() {
         <p style={{ fontSize: '0.82rem', color: '#888', marginTop: '0.4rem' }}>
           {personalInfo.copyrightText}
         </p>
+        <div style={{ marginTop: '0.8rem' }}>
+          <button
+            type="button"
+            onClick={() => setIsAdminOpen(true)}
+            className="footer-admin-link"
+            title="Open Admin CMS (or press Ctrl+Shift+A)"
+          >
+            <Lock size={11} style={{ marginRight: '5px', verticalAlign: '-1px' }} />
+            ADMIN CMS
+          </button>
+        </div>
       </footer>
 
       {showScrollTop && (
