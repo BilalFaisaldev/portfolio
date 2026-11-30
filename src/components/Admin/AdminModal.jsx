@@ -282,6 +282,7 @@ export default function AdminModal() {
               <form onSubmit={handleLogin} className="admin-auth-form">
                 <input
                   type="password"
+                  className="admin-input-pw"
                   placeholder="Enter Master PIN (Default: mbf2026)"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
