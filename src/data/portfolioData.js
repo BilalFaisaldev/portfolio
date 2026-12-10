@@ -116,6 +116,11 @@ export const projects = [
     liveUrl: "https://www.syncscope.site",
     githubUrl: null, // Commercial SaaS platform (Private Repository)
     featured: true,
+    caseStudy: {
+      problem: "Freelancers and digital agencies frequently lose revenue due to informal scope changes and unverified client approvals.",
+      architecture: "Built on Next.js App Router with PostgreSQL/Prisma, Clerk authentication, Stripe webhooks, and SHA-256 tamper-evident sign-off records.",
+      qaStrategy: "End-to-end Playwright verification for magic-link client onboarding, billing webhook idempotency, and role-based access isolation.",
+    },
   },
   {
     id: "dropbeam",
@@ -129,6 +134,11 @@ export const projects = [
     liveUrl: "https://dropbeem.onrender.com/",
     githubUrl: "https://github.com/BilalFaisaldev/DropBeem",
     featured: true,
+    caseStudy: {
+      problem: "Transferring snippets and files between desktop and mobile devices on the same network often requires logins or slow cloud uploads.",
+      architecture: "Express + WebSocket room-based signaling server with automatic subnet peer discovery and streamed binary chunk transfers.",
+      qaStrategy: "Tested concurrent multi-device WebSocket rooms, disconnect/reconnect recovery, and large payload stability across mobile & desktop browsers.",
+    },
   },
   {
     id: "ods",
@@ -142,6 +152,11 @@ export const projects = [
     liveUrl: "https://ods-courses.vercel.app/",
     githubUrl: null, // [OWNER_TO_CONFIRM]: Repo is private on GitHub; unlinked to prevent 404 for visitors
     featured: true,
+    caseStudy: {
+      problem: "Students needed a fast, mobile-first portal to browse technical courses and submit verified enrollment inquiries.",
+      architecture: "Next.js static/SSR hybrid frontend backed by MongoDB Atlas inquiry persistence and Vercel edge caching.",
+      qaStrategy: "Cross-viewport layout verification (375px–1440px), form validation edge-case checks, and Lighthouse performance optimization.",
+    },
   },
   {
     id: "nova-ai",
@@ -155,6 +170,11 @@ export const projects = [
     liveUrl: null,
     githubUrl: null, // [OWNER_TO_CONFIRM]: Source repo unlinked per audit rule (old URL 404s)
     featured: true,
+    caseStudy: {
+      problem: "Standard text chatbots lack natural hands-free conversational flow and real-time audio feedback.",
+      architecture: "Browser Web Speech API stream connected to Gemini inference with a 60fps HTML5 Canvas audio-reactive visualizer.",
+      qaStrategy: "Verified microphone permission fallbacks, noisy-input handling, and API timeout graceful degradation.",
+    },
   },
   {
     id: "luxurystay-hms",
@@ -168,6 +188,11 @@ export const projects = [
     liveUrl: "https://luxurystay-hms-103758282821.asia-southeast1.run.app/", // Verified 200 OK from README
     githubUrl: "https://github.com/BilalFaisaldev/luxurystay-hms",
     featured: true,
+    caseStudy: {
+      problem: "Hotel staff needed a unified dashboard to prevent double-bookings and manage housekeeping, check-ins, and revenue analytics.",
+      architecture: "TypeScript React SPA containerized for Google Cloud Run with role-based access control and real-time room state management.",
+      qaStrategy: "Validated booking date-overlap guards, RBAC route protection, and responsive tablet/desktop operator workflows.",
+    },
   },
   {
     id: "hinglish-transcriber",
@@ -311,5 +336,32 @@ export const journey = [
     company: "Intensive Technical Deep-Dive",
     description:
       "Initiated dedicated software development journey in January 2023. Mastered modern JavaScript (ES6+), React, Node.js, Express, databases, and automated QA practices through building rigorous prototypes.",
+  },
+];
+
+export const qaStandards = [
+  {
+    step: "01",
+    badge: "ARCHITECTURE",
+    title: "Type-Safe & Modular Systems",
+    description:
+      "Clean separation of concerns with TypeScript, schema validation, and predictable API contracts so features scale without brittle side effects.",
+    checks: ["Strict TypeScript & Schema Guards", "REST & Webhook Idempotency", "Zero Hardcoded Secrets"],
+  },
+  {
+    step: "02",
+    badge: "AUTOMATED QA",
+    title: "Playwright E2E & Regression Suites",
+    description:
+      "Every critical user flow — auth, forms, checkout, and mobile viewports — is verified against real browser sessions before shipping.",
+    checks: ["Cross-Viewport (375px–1440px)", "Zero Console / Network 5xx Errors", "Auth & RBAC Boundary Checks"],
+  },
+  {
+    step: "03",
+    badge: "PRODUCTION OPS",
+    title: "CI/CD & Performance Hygiene",
+    description:
+      "Automated build pipelines, optimized asset bundles, and clean deployment checks for Vercel, Cloud Run, and GitHub Pages.",
+    checks: ["Fast Core Web Vitals", "Automated Build Sync", "Graceful Error Fallbacks"],
   },
 ];

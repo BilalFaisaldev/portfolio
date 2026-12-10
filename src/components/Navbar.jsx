@@ -1,10 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../context/DataContext';
-import { Terminal, FileDown, Menu, X } from 'lucide-react';
+import { Terminal, FileDown, Menu, X, Command } from 'lucide-react';
 
-export default function Navbar({ onOpenTerminal }) {
+const NAV_SECTIONS = ['work', 'capabilities', 'qa-standards', 'journey', 'about', 'contact'];
+
+export default function Navbar({ onOpenTerminal, onOpenPalette }) {
   const { personalInfo } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 140;
+      let current = 'home';
+      for (const id of NAV_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -21,22 +42,35 @@ export default function Navbar({ onOpenTerminal }) {
 
       {/* Desktop Navigation Links */}
       <div className="nav-links">
-        <a href="#work">Work</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#journey">Journey</a>
-        <a href="#about">About</a>
-        <a href={personalInfo.githubUrl} target="_blank" rel="noopener noreferrer">
-          GitHub
+        <a href="#work" className={activeSection === 'work' ? 'active-nav-link' : ''}>
+          Work
         </a>
-        <a href={personalInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
-          WhatsApp
+        <a href="#capabilities" className={activeSection === 'capabilities' ? 'active-nav-link' : ''}>
+          Capabilities
         </a>
-        {personalInfo.instagramUrl && (
-          <a href={personalInfo.instagramUrl} target="_blank" rel="noopener noreferrer">
-            Instagram
-          </a>
-        )}
-        <a href="#contact">Contact</a>
+        <a href="#qa-standards" className={activeSection === 'qa-standards' ? 'active-nav-link' : ''}>
+          QA
+        </a>
+        <a href="#journey" className={activeSection === 'journey' ? 'active-nav-link' : ''}>
+          Journey
+        </a>
+        <a href="#about" className={activeSection === 'about' ? 'active-nav-link' : ''}>
+          About
+        </a>
+        <a href="#contact" className={activeSection === 'contact' ? 'active-nav-link' : ''}>
+          Contact
+        </a>
+
+        {/* Command Palette Trigger */}
+        <button
+          type="button"
+          onClick={onOpenPalette}
+          className="nav-cmdk-btn"
+          title="Open Command Palette (Ctrl+K)"
+        >
+          <Command size={13} />
+          <span>K</span>
+        </button>
 
         {/* Developer Terminal Toggle */}
         <button
@@ -67,6 +101,15 @@ export default function Navbar({ onOpenTerminal }) {
       <div className="mobile-nav-actions">
         <button
           type="button"
+          onClick={onOpenPalette}
+          className="nav-cmdk-btn mobile-shell-btn"
+          title="Open Command Palette"
+        >
+          <Command size={13} />
+        </button>
+
+        <button
+          type="button"
           onClick={onOpenTerminal}
           className="nav-terminal-btn mobile-shell-btn"
           title="Open Developer Shell"
@@ -92,6 +135,9 @@ export default function Navbar({ onOpenTerminal }) {
           </a>
           <a href="#capabilities" className="mobile-nav-link" onClick={closeMenu}>
             Capabilities
+          </a>
+          <a href="#qa-standards" className="mobile-nav-link" onClick={closeMenu}>
+            QA &amp; Delivery
           </a>
           <a href="#journey" className="mobile-nav-link" onClick={closeMenu}>
             Journey

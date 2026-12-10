@@ -1,96 +1,81 @@
 import React from 'react';
 import { useData } from '../context/DataContext';
-import ThreeCanvas from './ThreeCanvas';
-import { Github, Phone, Mail, MapPin, FileText, Instagram } from 'lucide-react';
+import { Github, Phone, Copy, MapPin, FileText, Instagram } from 'lucide-react';
 
-export default function Hero() {
+export default function Hero({ onCopyEmail }) {
   const { personalInfo, stats } = useData();
   return (
-    <section className="hero" id="home">
-      <div className="ambient-light" />
-      <ThreeCanvas />
+    <section className="hero pro-hero" id="home">
+      <div className="pro-status-pill">
+        <span className="pro-status-dot" />
+        <span>Available for Full Stack &amp; QA Engineering</span>
+      </div>
 
-      <h1>
-        <svg className="hero-name-svg" viewBox="0 0 880 72" xmlns="http://www.w3.org/2000/svg">
-          <text
-            x="0"
-            y="56"
-            fontFamily="'Syncopate', sans-serif"
-            fontWeight="700"
-            fontSize="50"
-            letterSpacing="3"
-            className="hero-name-text"
-          >
-            {personalInfo.firstName.toUpperCase()}
-          </text>
-        </svg>
-        <br />
-        <span className="outline">{personalInfo.lastName.toUpperCase()}</span>
+      <h1 className="pro-hero-title">
+        {personalInfo.firstName} {personalInfo.lastName}
       </h1>
 
-      <div className="hero-desc">
-        <strong>{personalInfo.primaryTitle}</strong> <br />
-        {personalInfo.secondaryTitle}. <br />
-        {personalInfo.tagline}
+      <div className="pro-hero-subtitle">
+        <strong>{personalInfo.primaryTitle}</strong>
+        <span aria-hidden="true">·</span>
+        <span>{personalInfo.secondaryTitle}</span>
+      </div>
 
-        <div className="work-tech2">
+      <p className="pro-hero-tagline">{personalInfo.tagline}</p>
+
+      <div className="pro-hero-actions">
+        <a
+          className="pro-btn-primary"
+          href={personalInfo.resumeUrl}
+          download={personalInfo.resumeDownloadName}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FileText size={16} />
+          <span>Download CV</span>
+        </a>
+
+        <a
+          className="pro-btn-secondary"
+          href={personalInfo.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Github size={15} />
+          <span>GitHub</span>
+        </a>
+
+        <a
+          className="pro-btn-secondary"
+          href={personalInfo.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Phone size={15} />
+          <span>WhatsApp</span>
+        </a>
+
+        {personalInfo.instagramUrl && (
           <a
-            className="tech-pill2"
-            href={personalInfo.resumeUrl}
-            download={personalInfo.resumeDownloadName}
+            className="pro-btn-secondary"
+            href={personalInfo.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              borderColor: 'var(--accent)',
-              color: '#ff9cb3',
-              background: 'rgba(255, 42, 95, 0.08)',
-            }}
           >
-            <FileText size={15} />
-            Download CV
+            <Instagram size={15} />
+            <span>Instagram</span>
           </a>
-          <a
-            className="tech-pill2"
-            href={personalInfo.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github size={15} />
-            GitHub
-          </a>
-          <a
-            className="tech-pill2"
-            href={personalInfo.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Phone size={15} />
-            WhatsApp
-          </a>
-          {personalInfo.instagramUrl && (
-            <a
-              className="tech-pill2"
-              href={personalInfo.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ borderColor: 'rgba(228, 64, 95, 0.4)', color: '#ff809b' }}
-            >
-              <Instagram size={15} />
-              Instagram
-            </a>
-          )}
-          <a className="tech-pill2" href={`mailto:${personalInfo.email}`}>
-            <Mail size={15} />
-            Email
-          </a>
-          <span
-            className="tech-pill2"
-            style={{ borderColor: 'rgba(0, 229, 255, 0.4)', color: 'var(--accent2)' }}
-          >
-            <MapPin size={15} />
-            {personalInfo.location}
-          </span>
-        </div>
+        )}
+
+        <button type="button" className="pro-btn-secondary pro-copy-btn" onClick={onCopyEmail}>
+          <Copy size={15} />
+          <span>Copy Email</span>
+        </button>
+
+        <span className="pro-location-chip">
+          <MapPin size={14} />
+          <span>{personalInfo.location}</span>
+        </span>
       </div>
 
       <div className="stats-banner">

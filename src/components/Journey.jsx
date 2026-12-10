@@ -17,9 +17,9 @@ export default function Journey() {
               {j.role} <br />
               <span
                 style={{
-                  fontSize: '1rem',
-                  color: 'var(--accent2)',
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontSize: '0.92rem',
+                  color: '#a5b4fc',
+                  fontWeight: 500,
                 }}
               >
                 {j.company}

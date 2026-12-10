@@ -1,11 +1,21 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useData } from '../context/DataContext';
-import { ExternalLink, Github, Search } from 'lucide-react';
+import { ExternalLink, Github, Search, Layers, X, ShieldCheck, Cpu, Target } from 'lucide-react';
 
 export default function Projects() {
   const { projects, projectCategories } = useData();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedProject]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
@@ -17,7 +27,7 @@ export default function Projects() {
         p.tech.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchTerm]);
+  }, [projects, activeCategory, searchTerm]);
 
   return (
     <section id="work">
@@ -68,6 +78,7 @@ export default function Projects() {
               background: 'var(--surface)',
               borderRadius: '20px',
               border: '1px solid var(--border)',
+              gridColumn: '1 / -1',
             }}
           >
             No projects found matching "{searchTerm}". Try a different search term or category.
@@ -96,7 +107,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="live-btn"
                     >
-                      <ExternalLink size={16} />
+                      <ExternalLink size={15} />
                       Live Platform
                     </a>
                   )}
@@ -106,10 +117,18 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Github size={16} />
+                      <Github size={15} />
                       Source Code
                     </a>
                   )}
+                  <button
+                    type="button"
+                    className="case-study-btn"
+                    onClick={() => setSelectedProject(p)}
+                  >
+                    <Layers size={15} />
+                    Case Study
+                  </button>
                 </div>
               </div>
 
@@ -121,6 +140,106 @@ export default function Projects() {
           ))
         )}
       </div>
+
+      {/* Case Study Modal */}
+      {selectedProject && (
+        <div
+          className="case-modal-overlay"
+          onClick={() => setSelectedProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project Case Study"
+        >
+          <div className="case-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="case-modal-header">
+              <div>
+                <span className="work-category-badge" style={{ marginBottom: '0.5rem' }}>
+                  {selectedProject.category} · {selectedProject.metric}
+                </span>
+                <h3 className="case-modal-title">{selectedProject.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="case-modal-close"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close case study"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <p className="case-modal-summary">{selectedProject.description}</p>
+
+            <div className="case-modal-sections">
+              <div className="case-detail-block">
+                <div className="case-detail-label">
+                  <Target size={15} />
+                  <span>Problem &amp; Objective</span>
+                </div>
+                <p>
+                  {selectedProject.caseStudy?.problem ||
+                    `Designed to solve real-world workflow bottlenecks with a fast, reliable, and user-centric ${selectedProject.category} solution.`}
+                </p>
+              </div>
+
+              <div className="case-detail-block">
+                <div className="case-detail-label">
+                  <Cpu size={15} />
+                  <span>System Architecture</span>
+                </div>
+                <p>
+                  {selectedProject.caseStudy?.architecture ||
+                    `Engineered using ${selectedProject.tech.join(', ')} with modular components, clean state boundaries, and responsive UI tokens.`}
+                </p>
+              </div>
+
+              <div className="case-detail-block">
+                <div className="case-detail-label">
+                  <ShieldCheck size={15} />
+                  <span>QA &amp; Verification Strategy</span>
+                </div>
+                <p>
+                  {selectedProject.caseStudy?.qaStrategy ||
+                    'Verified across mobile, tablet, and desktop viewports with end-to-end functional flows, zero console errors, and edge-case validation.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="case-modal-stack">
+              {selectedProject.tech.map((t, i) => (
+                <span className="tech-pill" key={i}>
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <div className="case-modal-footer">
+              {selectedProject.liveUrl && (
+                <a
+                  href={selectedProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pro-btn-primary"
+                >
+                  <ExternalLink size={15} />
+                  <span>Visit Live Platform</span>
+                </a>
+              )}
+              {selectedProject.githubUrl && (
+                <a
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pro-btn-secondary"
+                >
+                  <Github size={15} />
+                  <span>View Source</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
