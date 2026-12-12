@@ -1,6 +1,56 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
-import { Mail, MessageCircle, FileDown, Copy, Check, Send, Instagram } from 'lucide-react';
+import { Mail, MessageCircle, FileDown, Copy, Check, Send, Instagram, Calendar } from 'lucide-react';
+
+const CALENDLY_URL = 'https://calendly.com/bilalfaisalarain/30min';
+const CALENDLY_CSS_URL = 'https://calendly.com/assets/external/widget.css';
+const CALENDLY_JS_URL = 'https://calendly.com/assets/external/widget.js';
+
+let calendlyLoadPromise = null;
+
+function loadCalendlyWidget() {
+  if (typeof window !== 'undefined' && window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+    return Promise.resolve();
+  }
+
+  if (calendlyLoadPromise) {
+    return calendlyLoadPromise;
+  }
+
+  calendlyLoadPromise = new Promise((resolve, reject) => {
+    if (!document.getElementById('calendly-widget-css')) {
+      const link = document.createElement('link');
+      link.id = 'calendly-widget-css';
+      link.rel = 'stylesheet';
+      link.href = CALENDLY_CSS_URL;
+      document.head.appendChild(link);
+    }
+
+    const existingScript = document.getElementById('calendly-widget-js');
+    if (existingScript) {
+      if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+        resolve();
+      } else {
+        existingScript.addEventListener('load', () => resolve(), { once: true });
+        existingScript.addEventListener('error', () => reject(new Error('Failed to load Calendly script')), { once: true });
+      }
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = 'calendly-widget-js';
+    script.src = CALENDLY_JS_URL;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      calendlyLoadPromise = null;
+      reject(new Error('Failed to load Calendly script'));
+    };
+    document.body.appendChild(script);
+  });
+
+  return calendlyLoadPromise;
+}
 
 export default function Contact() {
   const { personalInfo, addInquiry } = useData();
@@ -49,6 +99,20 @@ export default function Contact() {
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleBookCall = async (e) => {
+    e.preventDefault();
+    try {
+      await loadCalendlyWidget();
+      if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+        window.Calendly.initPopupWidget({ url: CALENDLY_URL });
+        return;
+      }
+    } catch {
+      // Fallback handled below
+    }
+    window.open(CALENDLY_URL, '_blank', 'noopener,noreferrer');
   };
 
   const handleSubmit = async (e) => {
@@ -139,6 +203,25 @@ export default function Contact() {
           <p style={{ color: '#888', fontSize: '0.95rem' }}>
             Based in {personalInfo.location} • Available for remote worldwide contracts & engineering teams
           </p>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleBookCall}
+            className="tech-pill2"
+            style={{
+              borderColor: 'var(--accent2)',
+              color: 'var(--accent2)',
+              cursor: 'pointer',
+              maxWidth: '100%',
+            }}
+          >
+            <Calendar size={16} />
+            <span>Book a Free Call (30 min)</span>
+          </a>
         </div>
 
         {/* Contact Form Card */}
