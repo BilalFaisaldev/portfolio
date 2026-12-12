@@ -12,7 +12,6 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import TerminalModal from './components/Terminal';
 import CommandPalette from './components/CommandPalette';
-import AdminModal from './components/Admin/AdminModal';
 import { centralConfig } from './data/portfolioData';
 import { Check } from 'lucide-react';
 
@@ -81,8 +80,6 @@ export default function App() {
         onOpenTerminal={() => setIsTerminalOpen(true)}
         onCopyEmail={handleCopyEmail}
       />
-
-      <AdminModal />
 
       {toastMsg && (
         <div className="pro-toast" role="status" aria-live="polite">

@@ -86,49 +86,9 @@ export function DataProvider({ children }) {
     }
   };
 
-  // Auth actions
-  const loginAdmin = (password) => {
-    // Default master password: mbf2026 or bilal2026
-    if (password === 'mbf2026' || password === 'bilal2026' || password === 'admin') {
-      setIsAdminAuthenticated(true);
-      try {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-      } catch {}
-      return true;
-    }
-    return false;
-  };
-
-  const logoutAdmin = () => {
-    setIsAdminAuthenticated(false);
-    try {
-      sessionStorage.removeItem(ADMIN_AUTH_KEY);
-    } catch {}
-  };
-
-  // Check URL hash on load for #admin
-  useEffect(() => {
-    const handleHash = () => {
-      if (window.location.hash === '#admin') {
-        setIsAdminOpen(true);
-      }
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
-
-  // Keyboard shortcut Ctrl+Shift+A for opening Admin
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-        e.preventDefault();
-        setIsAdminOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  // Admin CMS removed from public bundle (will be connected via separate backend API)
+  const loginAdmin = () => false;
+  const logoutAdmin = () => {};
 
   // Project Mutations
   const addProject = (project) => {
