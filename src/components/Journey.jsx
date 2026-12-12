@@ -18,7 +18,7 @@ export default function Journey() {
               <span
                 style={{
                   fontSize: '0.92rem',
-                  color: '#a5b4fc',
+                  color: '#a3a3a3',
                   fontWeight: 500,
                 }}
               >

@@ -1,16 +1,16 @@
 :root {
-  --bg: #09090b;
-  --bg-elevated: #111114;
-  --text: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent: #6366f1;
-  --accent2: #38bdf8;
-  --emerald: #10b981;
-  --surface: rgba(24, 24, 27, 0.72);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --border-glow: rgba(99, 102, 241, 0.35);
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --text: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --accent: #ffffff;
+  --accent2: #ffffff;
+  --emerald: #ffffff;
+  --surface: rgba(12, 12, 12, 0.9);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.35);
+  --border-glow: rgba(255, 255, 255, 0.25);
 }
 
 * {
@@ -4220,4 +4220,223 @@ footer {
   -webkit-text-fill-color: #fafafa !important;
   caret-color: #fafafa !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* ==========================================================================
+   BF MONOCHROME GEOMETRIC THEME (MATCHING STARK BLACK & WHITE BF LOGO)
+   ========================================================================== */
+
+body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.pro-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
+  background-size: 40px 40px !important;
+}
+
+.pro-spotlight {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    transparent 72%
+  ) !important;
+}
+
+.site-navbar {
+  background: rgba(0, 0, 0, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.logo-badge span {
+  color: #ffffff !important;
+}
+
+.nav-links a.active-nav-link::after {
+  background: #ffffff !important;
+}
+
+.nav-terminal-btn,
+.nav-cmdk-btn {
+  border-radius: 4px !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.nav-cv-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  border-radius: 4px !important;
+}
+
+/* Monochrome Status Pill */
+.pro-status-pill {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.pro-status-dot {
+  background: #ffffff !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85) !important;
+}
+
+.pro-hero-title {
+  background: linear-gradient(180deg, #ffffff 0%, #b3b3b3 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Sharp Geometric Buttons & Chips */
+.pro-btn-primary {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 4px !important;
+}
+
+.pro-btn-primary:hover {
+  background: #e5e5e5 !important;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.18) !important;
+}
+
+.pro-btn-secondary {
+  background: #080808 !important;
+  color: #d4d4d4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 4px !important;
+}
+
+.pro-btn-secondary:hover {
+  background: #141414 !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.pro-location-chip {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #e5e5e5 !important;
+}
+
+/* Sharp Geometric Cards & Borders */
+.stats-banner,
+.work-item,
+.b-card,
+.qa-card,
+.j-row,
+.avatar-card,
+.contact-form-card,
+.case-modal-card,
+.cmdk-dialog {
+  border-radius: 6px !important;
+  background: #070707 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.stat-item {
+  background: #070707 !important;
+}
+
+.work-item:hover,
+.b-card:hover,
+.qa-card:hover,
+.j-row:hover {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Monochrome Badges, Tags & Accents */
+.work-category-badge,
+.b-header,
+.qa-step-badge,
+.pro-section-eyebrow,
+.j-year,
+.case-detail-label {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px !important;
+}
+
+.b-header,
+.pro-section-eyebrow,
+.j-year,
+.case-detail-label {
+  background: transparent !important;
+}
+
+.tech-pill,
+.tag-cloud span,
+.tab-btn {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #d4d4d4 !important;
+}
+
+.tab-btn.active,
+.work-links a.live-btn,
+.submit-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  border-radius: 4px !important;
+}
+
+.work-links a,
+.case-study-btn {
+  border-radius: 4px !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #e5e5e5 !important;
+  background: #0d0d0d !important;
+}
+
+.work-links a:hover,
+.case-study-btn:hover {
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background: #171717 !important;
+}
+
+.metric-val,
+.qa-checks-list li svg,
+.pro-toast svg {
+  color: #ffffff !important;
+}
+
+.tech-pill2 {
+  border-radius: 4px !important;
+}
+
+.tech-pill2:hover {
+  border-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.cmdk-item.active,
+.cmdk-item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.pro-toast {
+  border-radius: 4px !important;
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+footer {
+  background: #000000 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
