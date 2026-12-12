@@ -136,27 +136,39 @@ export default function Contact() {
       });
     }
 
-    // If an external form submission endpoint is configured (e.g. Formspree / FormSubmit)
-    if (personalInfo.formEndpoint) {
+    const endpoint = personalInfo.formEndpoint || 'https://formsubmit.co/ajax/bilalfaisalarain@gmail.com';
+
+    // Direct email delivery via FormSubmit / configured form endpoint
+    if (endpoint) {
       try {
-        const response = await fetch(personalInfo.formEndpoint, {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            _replyto: formData.email.trim(),
+            subject: formData.subject.trim() || 'Portfolio Project Inquiry',
+            _subject: formData.subject.trim() || 'Portfolio Project Inquiry',
+            message: formData.message.trim(),
+          }),
         });
 
-        if (response.ok) {
+        const result = await response.json().catch(() => ({}));
+        const isSuccess = response.ok && result.success !== 'false' && result.success !== false;
+
+        if (isSuccess) {
           setStatus({
             type: 'success',
-            message: 'Inquiry successfully transmitted! I will respond to your email promptly.',
+            message: `Message sent directly to ${personalInfo.email}! I will respond promptly.`,
           });
           setFormData({ name: '', email: '', subject: '', message: '' });
           setFieldErrors({});
         } else {
-          throw new Error('Service returned an error');
+          throw new Error(result.message || 'Service returned an error');
         }
       } catch (err) {
         setStatus({
@@ -308,18 +320,9 @@ export default function Contact() {
                 >
                   <Send size={16} />
                   <span>
-                    {isSubmitting
-                      ? 'Processing...'
-                      : personalInfo.formEndpoint
-                      ? 'Dispatch Message'
-                      : 'Send via your email app'}
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </span>
                 </button>
-                {!personalInfo.formEndpoint && (
-                  <p style={{ fontSize: '0.78rem', color: '#777', marginTop: '0.6rem' }}>
-                    Clicking will open your default email app with a pre-filled draft to {personalInfo.email}. Or use the Copy Email button below.
-                  </p>
-                )}
               </div>
             </div>
           </form>

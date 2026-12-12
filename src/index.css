@@ -4209,3 +4209,15 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Fix browser autofill white background in dark theme */
+.contact-form-card input:-webkit-autofill,
+.contact-form-card input:-webkit-autofill:hover,
+.contact-form-card input:-webkit-autofill:focus,
+.contact-form-card textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0d0d11 inset !important;
+  -webkit-text-fill-color: #fafafa !important;
+  caret-color: #fafafa !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

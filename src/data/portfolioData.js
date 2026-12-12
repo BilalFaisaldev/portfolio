@@ -38,8 +38,8 @@ export const centralConfig = {
   // No LinkedIn profile was found during audit. Do not invent.
   LINKEDIN_URL: null, // [OWNER_TO_PROVIDE]
 
-  // Form endpoint for Formspree / FormSubmit
-  FORM_ENDPOINT: "", // [OWNER_TO_PROVIDE — if empty, honest mailto is used]
+  // Form endpoint for direct email delivery (FormSubmit AJAX)
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/bilalfaisalarain@gmail.com",
 
   // Canonical resume document
   RESUME_URL: "resume.pdf",
