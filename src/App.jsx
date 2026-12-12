@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { HashRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { DataProvider } from './context/DataContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -13,7 +14,48 @@ import Footer from './components/Footer';
 import TerminalModal from './components/Terminal';
 import CommandPalette from './components/CommandPalette';
 import { centralConfig } from './data/portfolioData';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight, Calendar } from 'lucide-react';
+
+function ScrollToTopOnRoute() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
+
+function HomePage({ onCopyEmail }) {
+  return (
+    <>
+      <Hero onCopyEmail={onCopyEmail} />
+      <Marquee />
+      <Projects limit={4} />
+      <section className="pro-home-cta">
+        <div className="pro-home-cta-card">
+          <div>
+            <span className="pro-section-eyebrow" style={{ marginBottom: '0.4rem' }}>
+              READY TO COLLABORATE
+            </span>
+            <h2 className="pro-home-cta-title">Need a Full Stack Engineer or QA Specialist?</h2>
+            <p className="pro-home-cta-desc">
+              Explore my technical capabilities or book a free 30-minute discovery call directly.
+            </p>
+          </div>
+          <div className="pro-home-cta-actions">
+            <Link to="/capabilities" className="pro-btn-secondary">
+              <span>Capabilities &amp; QA</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link to="/contact" className="pro-btn-primary">
+              <Calendar size={15} />
+              <span>Book a Call / Contact</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
 export default function App() {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
@@ -48,45 +90,78 @@ export default function App() {
   }, []);
 
   return (
-    <DataProvider>
-      <div className="pro-grid-bg" aria-hidden="true" />
-      <div className="pro-spotlight" aria-hidden="true" />
-      <Navbar
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-        onOpenPalette={() => setIsPaletteOpen(true)}
-      />
+    <HashRouter>
+      <DataProvider>
+        <ScrollToTopOnRoute />
+        <div className="pro-grid-bg" aria-hidden="true" />
+        <div className="pro-spotlight" aria-hidden="true" />
+        <Navbar
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+          onOpenPalette={() => setIsPaletteOpen(true)}
+        />
 
-      <main>
-        <Hero onCopyEmail={handleCopyEmail} />
-        <Marquee />
-        <Projects />
-        <Capabilities />
-        <QAStandards />
-        <Journey />
-        <About />
-        <Contact />
-      </main>
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage onCopyEmail={handleCopyEmail} />} />
+            <Route
+              path="/projects"
+              element={
+                <div className="pro-page-wrap">
+                  <Projects />
+                </div>
+              }
+            />
+            <Route
+              path="/capabilities"
+              element={
+                <div className="pro-page-wrap">
+                  <Capabilities />
+                  <QAStandards />
+                </div>
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <div className="pro-page-wrap">
+                  <About />
+                  <Journey />
+                </div>
+              }
+            />
+            <Route
+              path="/contact"
+              element={
+                <div className="pro-page-wrap">
+                  <Contact />
+                </div>
+              }
+            />
+            <Route path="*" element={<HomePage onCopyEmail={handleCopyEmail} />} />
+          </Routes>
+        </main>
 
-      <Footer />
+        <Footer />
 
-      <TerminalModal
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-      />
+        <TerminalModal
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+        />
 
-      <CommandPalette
-        isOpen={isPaletteOpen}
-        onClose={() => setIsPaletteOpen(false)}
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-        onCopyEmail={handleCopyEmail}
-      />
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+          onCopyEmail={handleCopyEmail}
+        />
 
-      {toastMsg && (
-        <div className="pro-toast" role="status" aria-live="polite">
-          <Check size={15} />
-          <span>{toastMsg}</span>
-        </div>
-      )}
-    </DataProvider>
+        {toastMsg && (
+          <div className="pro-toast" role="status" aria-live="polite">
+            <Check size={15} />
+            <span>{toastMsg}</span>
+          </div>
+        )}
+      </DataProvider>
+    </HashRouter>
   );
 }

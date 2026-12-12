@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Search,
   FolderGit2,
@@ -12,10 +13,12 @@ import {
   ShieldCheck,
   Github,
   X,
+  Home,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 
 export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopyEmail }) {
+  const navigate = useNavigate();
   const { personalInfo, projects } = useData();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -32,68 +35,57 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
   const commands = useMemo(() => {
     const navCommands = [
       {
+        id: 'nav-home',
+        group: 'Pages',
+        label: 'Go to Home Page',
+        hint: '/',
+        icon: Home,
+        action: () => {
+          navigate('/');
+          onClose();
+        },
+      },
+      {
         id: 'nav-work',
-        group: 'Navigation',
-        label: 'Jump to Selected Work',
-        hint: '#work',
+        group: 'Pages',
+        label: 'Go to All Projects Page',
+        hint: '/projects',
         icon: FolderGit2,
         action: () => {
-          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+          navigate('/projects');
           onClose();
         },
       },
       {
         id: 'nav-capabilities',
-        group: 'Navigation',
-        label: 'Jump to Capabilities',
-        hint: '#capabilities',
+        group: 'Pages',
+        label: 'Go to Capabilities & QA Page',
+        hint: '/capabilities',
         icon: Cpu,
         action: () => {
-          document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
-          onClose();
-        },
-      },
-      {
-        id: 'nav-qa',
-        group: 'Navigation',
-        label: 'Jump to QA & Delivery Standards',
-        hint: '#qa-standards',
-        icon: ShieldCheck,
-        action: () => {
-          document.getElementById('qa-standards')?.scrollIntoView({ behavior: 'smooth' });
-          onClose();
-        },
-      },
-      {
-        id: 'nav-journey',
-        group: 'Navigation',
-        label: 'Jump to Career Journey',
-        hint: '#journey',
-        icon: Briefcase,
-        action: () => {
-          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' });
+          navigate('/capabilities');
           onClose();
         },
       },
       {
         id: 'nav-about',
-        group: 'Navigation',
-        label: 'Jump to About Me',
-        hint: '#about',
+        group: 'Pages',
+        label: 'Go to About & Journey Page',
+        hint: '/about',
         icon: User,
         action: () => {
-          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+          navigate('/about');
           onClose();
         },
       },
       {
         id: 'nav-contact',
-        group: 'Navigation',
-        label: 'Jump to Contact',
-        hint: '#contact',
+        group: 'Pages',
+        label: 'Go to Contact & Book Call Page',
+        hint: '/contact',
         icon: Mail,
         action: () => {
-          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+          navigate('/contact');
           onClose();
         },
       },
@@ -160,7 +152,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
         if (p.liveUrl) {
           window.open(p.liveUrl, '_blank', 'noopener,noreferrer');
         } else {
-          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+          navigate('/projects');
         }
         onClose();
       },
@@ -175,7 +167,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
         c.group.toLowerCase().includes(q) ||
         c.hint.toLowerCase().includes(q)
     );
-  }, [query, personalInfo, projects, onClose, onOpenTerminal, onCopyEmail]);
+  }, [query, personalInfo, projects, navigate, onClose, onOpenTerminal, onCopyEmail]);
 
   useEffect(() => {
     setActiveIndex(0);

@@ -1,65 +1,43 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 import { Terminal, FileDown, Menu, X, Command } from 'lucide-react';
-
-const NAV_SECTIONS = ['work', 'capabilities', 'qa-standards', 'journey', 'about', 'contact'];
 
 export default function Navbar({ onOpenTerminal, onOpenPalette }) {
   const { personalInfo } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 140;
-      let current = 'home';
-      for (const id of NAV_SECTIONS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const closeMenu = () => setMobileMenuOpen(false);
+  const navClass = ({ isActive }) => (isActive ? 'active-nav-link' : '');
 
   return (
     <nav className="site-navbar">
-      <a href="#home" className="logo-badge" onClick={closeMenu}>
+      <Link to="/" className="logo-badge" onClick={closeMenu}>
         <img
           src="./logo-icon-transparent.png"
           alt="BF Logo"
           className="nav-brand-logo"
         />
         {personalInfo.initials} <span>( )</span>
-      </a>
+      </Link>
 
       {/* Desktop Navigation Links */}
       <div className="nav-links">
-        <a href="#work" className={activeSection === 'work' ? 'active-nav-link' : ''}>
-          Work
-        </a>
-        <a href="#capabilities" className={activeSection === 'capabilities' ? 'active-nav-link' : ''}>
+        <NavLink to="/" end className={navClass}>
+          Home
+        </NavLink>
+        <NavLink to="/projects" className={navClass}>
+          Projects
+        </NavLink>
+        <NavLink to="/capabilities" className={navClass}>
           Capabilities
-        </a>
-        <a href="#qa-standards" className={activeSection === 'qa-standards' ? 'active-nav-link' : ''}>
-          QA
-        </a>
-        <a href="#journey" className={activeSection === 'journey' ? 'active-nav-link' : ''}>
-          Journey
-        </a>
-        <a href="#about" className={activeSection === 'about' ? 'active-nav-link' : ''}>
+        </NavLink>
+        <NavLink to="/about" className={navClass}>
           About
-        </a>
-        <a href="#contact" className={activeSection === 'contact' ? 'active-nav-link' : ''}>
+        </NavLink>
+        <NavLink to="/contact" className={navClass}>
           Contact
-        </a>
+        </NavLink>
 
         {/* Command Palette Trigger */}
         <button
@@ -130,24 +108,21 @@ export default function Navbar({ onOpenTerminal, onOpenPalette }) {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="mobile-drawer-menu">
-          <a href="#work" className="mobile-nav-link" onClick={closeMenu}>
-            Work
-          </a>
-          <a href="#capabilities" className="mobile-nav-link" onClick={closeMenu}>
-            Capabilities
-          </a>
-          <a href="#qa-standards" className="mobile-nav-link" onClick={closeMenu}>
-            QA &amp; Delivery
-          </a>
-          <a href="#journey" className="mobile-nav-link" onClick={closeMenu}>
-            Journey
-          </a>
-          <a href="#about" className="mobile-nav-link" onClick={closeMenu}>
-            About
-          </a>
-          <a href="#contact" className="mobile-nav-link" onClick={closeMenu}>
+          <NavLink to="/" end className="mobile-nav-link" onClick={closeMenu}>
+            Home
+          </NavLink>
+          <NavLink to="/projects" className="mobile-nav-link" onClick={closeMenu}>
+            Projects
+          </NavLink>
+          <NavLink to="/capabilities" className="mobile-nav-link" onClick={closeMenu}>
+            Capabilities &amp; QA
+          </NavLink>
+          <NavLink to="/about" className="mobile-nav-link" onClick={closeMenu}>
+            About &amp; Journey
+          </NavLink>
+          <NavLink to="/contact" className="mobile-nav-link" onClick={closeMenu}>
             Contact
-          </a>
+          </NavLink>
 
           <div className="mobile-drawer-footer">
             <a

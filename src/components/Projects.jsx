@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
-import { ExternalLink, Github, Search, Layers, X, ShieldCheck, Cpu, Target } from 'lucide-react';
+import { ExternalLink, Github, Search, Layers, X, ShieldCheck, Cpu, Target, ArrowRight } from 'lucide-react';
 
-export default function Projects() {
+export default function Projects({ limit = null }) {
   const { projects, projectCategories } = useData();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
@@ -18,7 +19,7 @@ export default function Projects() {
   }, [selectedProject]);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((p) => {
+    const list = projects.filter((p) => {
       const matchesCategory =
         activeCategory === 'All' || p.category === activeCategory;
       const matchesSearch =
@@ -27,16 +28,18 @@ export default function Projects() {
         p.tech.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
       return matchesCategory && matchesSearch;
     });
-  }, [projects, activeCategory, searchTerm]);
+    return limit ? list.slice(0, limit) : list;
+  }, [projects, activeCategory, searchTerm, limit]);
 
   return (
-    <section id="work">
+    <section id="work" className={limit ? '' : 'pro-page-section'}>
       <h2 className="section-title">
-        Selected <span>Work</span>
+        {limit ? 'Featured' : 'Selected'} <span>Work</span>
       </h2>
 
-      {/* Category Tabs & Search Bar */}
-      <div className="project-controls">
+      {/* Category Tabs & Search Bar (hidden in compact Home preview) */}
+      {!limit && (
+        <div className="project-controls">
         <div className="category-tabs">
           {projectCategories.map((cat) => {
             const count =
@@ -66,6 +69,7 @@ export default function Projects() {
           />
         </div>
       </div>
+      )}
 
       {/* Projects List */}
       <div className="work-grid">
@@ -140,6 +144,15 @@ export default function Projects() {
           ))
         )}
       </div>
+
+      {limit && projects.length > limit && (
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
+          <Link to="/projects" className="pro-btn-primary">
+            <span>View All {projects.length} Projects</span>
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+      )}
 
       {/* Case Study Modal */}
       {selectedProject && (
