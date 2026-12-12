@@ -14,10 +14,11 @@ import {
   Github,
   X,
   Home,
+  Box,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 
-export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopyEmail }) {
+export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopyEmail, theme, onToggleTheme }) {
   const navigate = useNavigate();
   const { personalInfo, projects } = useData();
   const [query, setQuery] = useState('');
@@ -92,6 +93,17 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
     ];
 
     const actionCommands = [
+      {
+        id: 'act-toggle-theme',
+        group: 'Quick Actions',
+        label: theme === 'minecraft' ? 'Switch to BF Monochrome Theme' : 'Switch to Minecraft Edition Theme',
+        hint: 'Theme',
+        icon: Box,
+        action: () => {
+          onToggleTheme();
+          onClose();
+        },
+      },
       {
         id: 'act-copy-email',
         group: 'Quick Actions',

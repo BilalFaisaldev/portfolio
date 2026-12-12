@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useData } from '../context/DataContext';
-import { Terminal, FileDown, Menu, X, Command } from 'lucide-react';
+import { Terminal, FileDown, Menu, X, Command, Box } from 'lucide-react';
 
-export default function Navbar({ onOpenTerminal, onOpenPalette }) {
+export default function Navbar({ onOpenTerminal, onOpenPalette, theme, onToggleTheme }) {
   const { personalInfo } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -38,6 +38,17 @@ export default function Navbar({ onOpenTerminal, onOpenPalette }) {
         <NavLink to="/contact" className={navClass}>
           Contact
         </NavLink>
+
+        {/* Theme Switcher: Monochrome <-> Minecraft */}
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className={`nav-theme-btn ${theme === 'minecraft' ? 'is-mc' : ''}`}
+          title={theme === 'minecraft' ? 'Switch to BF Monochrome Theme' : 'Switch to Minecraft Theme'}
+        >
+          <Box size={13} />
+          <span>{theme === 'minecraft' ? 'MC ON' : 'MC'}</span>
+        </button>
 
         {/* Command Palette Trigger */}
         <button
@@ -77,6 +88,15 @@ export default function Navbar({ onOpenTerminal, onOpenPalette }) {
 
       {/* Mobile Actions */}
       <div className="mobile-nav-actions">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className={`nav-theme-btn mobile-shell-btn ${theme === 'minecraft' ? 'is-mc' : ''}`}
+          title="Toggle Minecraft Theme"
+        >
+          <Box size={13} />
+        </button>
+
         <button
           type="button"
           onClick={onOpenPalette}

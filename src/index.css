@@ -4483,3 +4483,256 @@ footer {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+
+/* Theme Switcher Button */
+.nav-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 0.38rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-theme-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-theme-btn.is-mc {
+  background: #3c8527 !important;
+  border-color: #6bc349 !important;
+  color: #ffffff !important;
+  box-shadow: inset 2px 2px 0 #6bc349, inset -2px -2px 0 #2a641c;
+}
+
+/* ==========================================================================
+   MINECRAFT EDITION THEME (html[data-theme="minecraft"])
+   ========================================================================== */
+
+html[data-theme="minecraft"] body {
+  background-color: #13111c !important;
+  color: #f4f4f5 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+html[data-theme="minecraft"] .pro-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(82, 165, 53, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(82, 165, 53, 0.08) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html[data-theme="minecraft"] .pro-spotlight {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(82, 165, 53, 0.16) 0%,
+    rgba(56, 217, 245, 0.06) 45%,
+    transparent 75%
+  ) !important;
+}
+
+html[data-theme="minecraft"] h1,
+html[data-theme="minecraft"] h2,
+html[data-theme="minecraft"] h3,
+html[data-theme="minecraft"] h4,
+html[data-theme="minecraft"] .section-title,
+html[data-theme="minecraft"] .work-title,
+html[data-theme="minecraft"] .b-title,
+html[data-theme="minecraft"] .qa-card-title,
+html[data-theme="minecraft"] .pro-home-cta-title,
+html[data-theme="minecraft"] .logo-badge {
+  font-family: 'Silkscreen', 'Press Start 2P', monospace !important;
+  letter-spacing: -0.02em !important;
+  text-shadow: 3px 3px 0 #000000;
+}
+
+html[data-theme="minecraft"] .site-navbar {
+  background: rgba(20, 18, 29, 0.94) !important;
+  border-bottom: 3px solid #2e2c3b !important;
+}
+
+html[data-theme="minecraft"] .nav-links a {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.78rem !important;
+}
+
+html[data-theme="minecraft"] .nav-links a.active-nav-link::after {
+  background: #52a535 !important;
+  height: 3px !important;
+}
+
+/* 3D Beveled Blocky Cards */
+html[data-theme="minecraft"] .stats-banner,
+html[data-theme="minecraft"] .work-item,
+html[data-theme="minecraft"] .b-card,
+html[data-theme="minecraft"] .qa-card,
+html[data-theme="minecraft"] .j-row,
+html[data-theme="minecraft"] .avatar-card,
+html[data-theme="minecraft"] .contact-form-card,
+html[data-theme="minecraft"] .pro-home-cta-card,
+html[data-theme="minecraft"] .case-modal-card,
+html[data-theme="minecraft"] .cmdk-dialog {
+  border-radius: 0px !important;
+  background: #21202b !important;
+  border: 2px solid #000000 !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.14),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    5px 5px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .stat-item {
+  background: #1c1b24 !important;
+  border-right: 2px solid #000000 !important;
+}
+
+html[data-theme="minecraft"] .stat-item h4 {
+  color: #80ff20 !important;
+  text-shadow: 2px 2px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .work-item:hover,
+html[data-theme="minecraft"] .b-card:hover,
+html[data-theme="minecraft"] .qa-card:hover,
+html[data-theme="minecraft"] .j-row:hover {
+  border-color: #52a535 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.2),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    7px 7px 0 #000000 !important;
+}
+
+/* Emerald Grass Primary Buttons */
+html[data-theme="minecraft"] .pro-btn-primary,
+html[data-theme="minecraft"] .nav-cv-btn,
+html[data-theme="minecraft"] .submit-btn,
+html[data-theme="minecraft"] .work-links a.live-btn,
+html[data-theme="minecraft"] .tab-btn.active {
+  border-radius: 0px !important;
+  background: #3c8527 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  font-family: 'Silkscreen', monospace !important;
+  text-shadow: 2px 2px 0 #1b3f11 !important;
+  box-shadow:
+    inset 3px 3px 0 #6bc349,
+    inset -3px -3px 0 #2a641c,
+    3px 3px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .pro-btn-primary:hover,
+html[data-theme="minecraft"] .nav-cv-btn:hover,
+html[data-theme="minecraft"] .submit-btn:hover,
+html[data-theme="minecraft"] .work-links a.live-btn:hover {
+  background: #489e30 !important;
+  transform: translate(-1px, -1px) !important;
+}
+
+html[data-theme="minecraft"] .pro-btn-primary:active,
+html[data-theme="minecraft"] .submit-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: inset 3px 3px 0 #2a641c, inset -3px -3px 0 #6bc349 !important;
+}
+
+/* Stone / Cobblestone Secondary Buttons & Chips */
+html[data-theme="minecraft"] .pro-btn-secondary,
+html[data-theme="minecraft"] .work-links a,
+html[data-theme="minecraft"] .case-study-btn,
+html[data-theme="minecraft"] .tab-btn,
+html[data-theme="minecraft"] .tech-pill,
+html[data-theme="minecraft"] .tag-cloud span,
+html[data-theme="minecraft"] .nav-terminal-btn,
+html[data-theme="minecraft"] .nav-cmdk-btn,
+html[data-theme="minecraft"] .tech-pill2 {
+  border-radius: 0px !important;
+  background: #33323f !important;
+  color: #e4e4e7 !important;
+  border: 2px solid #000000 !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.14),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="minecraft"] .pro-btn-secondary:hover,
+html[data-theme="minecraft"] .work-links a:hover,
+html[data-theme="minecraft"] .case-study-btn:hover,
+html[data-theme="minecraft"] .tech-pill2:hover {
+  background: #424050 !important;
+  border-color: #38d9f5 !important;
+  color: #ffffff !important;
+}
+
+/* Diamond, Emerald & Gold Accents */
+html[data-theme="minecraft"] .pro-status-pill {
+  border-radius: 0px !important;
+  background: #1b2e19 !important;
+  border: 2px solid #52a535 !important;
+  color: #80ff20 !important;
+  font-family: 'Silkscreen', monospace !important;
+}
+
+html[data-theme="minecraft"] .pro-status-dot {
+  border-radius: 0px !important;
+  background: #80ff20 !important;
+  box-shadow: 0 0 8px #80ff20 !important;
+}
+
+html[data-theme="minecraft"] .work-category-badge,
+html[data-theme="minecraft"] .j-year {
+  border-radius: 0px !important;
+  background: rgba(56, 217, 245, 0.14) !important;
+  border: 1px solid #38d9f5 !important;
+  color: #38d9f5 !important;
+}
+
+html[data-theme="minecraft"] .b-header,
+html[data-theme="minecraft"] .pro-section-eyebrow,
+html[data-theme="minecraft"] .case-detail-label {
+  color: #facc15 !important;
+}
+
+html[data-theme="minecraft"] .metric-val,
+html[data-theme="minecraft"] .qa-checks-list li svg,
+html[data-theme="minecraft"] .pro-toast svg {
+  color: #80ff20 !important;
+}
+
+html[data-theme="minecraft"] .qa-step-badge {
+  border-radius: 0px !important;
+  background: rgba(128, 255, 32, 0.12) !important;
+  border: 1px solid #52a535 !important;
+  color: #80ff20 !important;
+}
+
+html[data-theme="minecraft"] .pro-hero-title {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  text-shadow: 4px 4px 0 #3c8527, 6px 6px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .pro-toast {
+  border-radius: 0px !important;
+  background: #21202b !important;
+  border: 2px solid #52a535 !important;
+  font-family: 'Silkscreen', monospace !important;
+  box-shadow: 4px 4px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] footer {
+  background: #0e0c14 !important;
+  border-top: 3px solid #2e2c3b !important;
+}

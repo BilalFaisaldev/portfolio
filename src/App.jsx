@@ -61,6 +61,33 @@ export default function App() {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('mbf_theme_mode') === 'minecraft' ? 'minecraft' : 'monochrome';
+    } catch {
+      return 'monochrome';
+    }
+  });
+
+  useEffect(() => {
+    if (theme === 'minecraft') {
+      document.documentElement.setAttribute('data-theme', 'minecraft');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('mbf_theme_mode', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === 'minecraft' ? 'monochrome' : 'minecraft';
+      setToastMsg(next === 'minecraft' ? 'Minecraft Edition Activated!' : 'BF Monochrome Theme Activated!');
+      setTimeout(() => setToastMsg(''), 2400);
+      return next;
+    });
+  }, []);
 
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
@@ -98,6 +125,8 @@ export default function App() {
         <Navbar
           onOpenTerminal={() => setIsTerminalOpen(true)}
           onOpenPalette={() => setIsPaletteOpen(true)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         <main>
@@ -153,6 +182,8 @@ export default function App() {
           onClose={() => setIsPaletteOpen(false)}
           onOpenTerminal={() => setIsTerminalOpen(true)}
           onCopyEmail={handleCopyEmail}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {toastMsg && (
