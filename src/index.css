@@ -4763,16 +4763,35 @@ html[data-theme="minecraft"] footer {
 }
 
 .video-play-pulse-btn {
-  background: rgba(0, 0, 0, 0.85) !important;
-  border: 2px solid #ffffff !important;
+  width: 54px !important;
+  height: 54px !important;
+  background: rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
+  opacity: 0.9;
+}
+
+.video-thumb-preview-media {
+  opacity: 0.96 !important;
+}
+
+.video-card:hover .video-thumb-preview-media {
+  opacity: 1 !important;
+  transform: scale(1.03) !important;
+}
+
+.video-thumb-pattern {
+  opacity: 0.1 !important;
 }
 
 .video-card:hover .video-play-pulse-btn {
   background: #ffffff !important;
   color: #000000 !important;
-  transform: scale(1.06);
+  opacity: 1;
+  transform: scale(1.08);
 }
 
 .video-duration-pill,
