@@ -4736,3 +4736,179 @@ html[data-theme="minecraft"] footer {
   background: #0e0c14 !important;
   border-top: 3px solid #2e2c3b !important;
 }
+
+
+/* ==========================================================================
+   AI & VIDEO STUDIO (MONOCHROME + MINECRAFT OVERRIDES)
+   ========================================================================== */
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+}
+
+.video-card {
+  border-radius: 6px !important;
+  background: #070707 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.video-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.04) !important;
+}
+
+.video-play-pulse-btn {
+  background: rgba(0, 0, 0, 0.85) !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+.video-card:hover .video-play-pulse-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  transform: scale(1.06);
+}
+
+.video-duration-pill,
+.video-hd-badge {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.video-duration-pill {
+  bottom: 0.75rem;
+  right: 0.75rem;
+}
+
+.video-hd-badge {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.video-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.video-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.video-card-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.video-coming-soon-card {
+  cursor: default !important;
+  border-style: dashed !important;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.video-coming-soon-inner {
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.video-coming-soon-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.video-modal-container {
+  border-radius: 6px !important;
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+.video-modal-badge {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.video-tag-chip {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #d4d4d4 !important;
+}
+
+/* Minecraft Edition overrides for Video Cards */
+html[data-theme="minecraft"] .video-card,
+html[data-theme="minecraft"] .video-modal-container {
+  border-radius: 0px !important;
+  background: #21202b !important;
+  border: 2px solid #000000 !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.14),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    5px 5px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .video-card:hover {
+  border-color: #52a535 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.2),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    7px 7px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .video-play-pulse-btn {
+  border-radius: 0px !important;
+  background: #3c8527 !important;
+  border: 2px solid #000000 !important;
+  color: #ffffff !important;
+  box-shadow: inset 2px 2px 0 #6bc349, inset -2px -2px 0 #2a641c !important;
+}
+
+html[data-theme="minecraft"] .video-duration-pill,
+html[data-theme="minecraft"] .video-hd-badge,
+html[data-theme="minecraft"] .video-coming-soon-icon {
+  border-radius: 0px !important;
+  border-color: #52a535 !important;
+  color: #80ff20 !important;
+}
+
+@media (max-width: 900px) {
+  .videos-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

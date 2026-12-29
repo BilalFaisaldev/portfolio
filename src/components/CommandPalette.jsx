@@ -15,6 +15,7 @@ import {
   X,
   Home,
   Box,
+  Film,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 
@@ -54,6 +55,17 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
         icon: FolderGit2,
         action: () => {
           navigate('/projects');
+          onClose();
+        },
+      },
+      {
+        id: 'nav-videos',
+        group: 'Pages',
+        label: 'Go to AI & Video Studio Page',
+        hint: '/videos',
+        icon: Film,
+        action: () => {
+          navigate('/videos');
           onClose();
         },
       },

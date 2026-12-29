@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import Projects from './components/Projects';
+import Videos from './components/Videos';
 import Capabilities from './components/Capabilities';
 import QAStandards from './components/QAStandards';
 import Journey from './components/Journey';
@@ -30,6 +31,7 @@ function HomePage({ onCopyEmail }) {
       <Hero onCopyEmail={onCopyEmail} />
       <Marquee />
       <Projects limit={4} />
+      <Videos limit={2} />
       <section className="pro-home-cta">
         <div className="pro-home-cta-card">
           <div>
@@ -137,6 +139,14 @@ export default function App() {
               element={
                 <div className="pro-page-wrap">
                   <Projects />
+                </div>
+              }
+            />
+            <Route
+              path="/videos"
+              element={
+                <div className="pro-page-wrap">
+                  <Videos />
                 </div>
               }
             />

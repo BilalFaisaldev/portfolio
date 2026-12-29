@@ -29,6 +29,9 @@ export default function Navbar({ onOpenTerminal, onOpenPalette, theme, onToggleT
         <NavLink to="/projects" className={navClass}>
           Projects
         </NavLink>
+        <NavLink to="/videos" className={navClass}>
+          Videos
+        </NavLink>
         <NavLink to="/capabilities" className={navClass}>
           Capabilities
         </NavLink>
@@ -133,6 +136,9 @@ export default function Navbar({ onOpenTerminal, onOpenPalette, theme, onToggleT
           </NavLink>
           <NavLink to="/projects" className="mobile-nav-link" onClick={closeMenu}>
             Projects
+          </NavLink>
+          <NavLink to="/videos" className="mobile-nav-link" onClick={closeMenu}>
+            AI &amp; Videos
           </NavLink>
           <NavLink to="/capabilities" className="mobile-nav-link" onClick={closeMenu}>
             Capabilities &amp; QA
