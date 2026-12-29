@@ -43,7 +43,16 @@ try {
   fs.cpSync(distAssets, rootAssets, { recursive: true, force: true });
   fs.cpSync(distAssets, docsAssets, { recursive: true, force: true });
 
-  console.log('✓ Vite build and GitHub Pages assets synced successfully!');
+  const distVideos = path.join(rootDir, 'dist', 'videos');
+  const rootVideos = path.join(rootDir, 'videos');
+  const docsVideos = path.join(rootDir, 'docs', 'videos');
+
+  if (fs.existsSync(distVideos)) {
+    fs.cpSync(distVideos, rootVideos, { recursive: true, force: true });
+    fs.cpSync(distVideos, docsVideos, { recursive: true, force: true });
+  }
+
+  console.log('✓ Vite build and GitHub Pages assets & videos synced successfully!');
 } catch (err) {
   fs.writeFileSync(indexPath, originalHtml, 'utf-8');
   console.error('Build error:', err);

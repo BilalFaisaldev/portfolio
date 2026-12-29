@@ -1,22 +1,23 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink, Play, Github } from 'lucide-react';
 
 export default function VideoModal({ video, isOpen, onClose }) {
   useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen || !video) return null;
+  if (!isOpen || !video || typeof document === 'undefined') return null;
 
   // Determine embed source URL
   let embedSrc = video.embedUrl || video.videoUrl;
@@ -28,13 +29,14 @@ export default function VideoModal({ video, isOpen, onClose }) {
     embedSrc += (embedSrc.includes('?') ? '&' : '?') + 'autoplay=1&rel=0';
   }
 
-  return (
+  return createPortal(
     <div className="video-modal-overlay" onClick={onClose}>
       <div
         className="video-modal-container"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-label={video.title}
       >
         {/* Modal Header */}
         <div className="video-modal-header">
@@ -56,9 +58,12 @@ export default function VideoModal({ video, isOpen, onClose }) {
         <div className="video-player-wrap">
           {video.videoType === 'mp4' ? (
             <video
+              key={video.videoUrl}
               src={video.videoUrl}
+              poster={video.posterUrl || undefined}
               controls
               autoPlay
+              playsInline
               className="video-html5-player"
             >
               Your browser does not support HTML5 video.
@@ -125,7 +130,8 @@ export default function VideoModal({ video, isOpen, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
