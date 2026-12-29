@@ -91,14 +91,23 @@ export default function Videos({ limit = null }) {
                 className="video-thumbnail-wrap"
                 style={{ background: v.thumbnailGradient }}
               >
-                {v.videoType === 'mp4' && (
-                  <video
-                    src={v.videoUrl}
-                    muted
-                    playsInline
-                    preload="metadata"
+                {v.posterUrl ? (
+                  <img
+                    src={v.posterUrl}
+                    alt={v.title}
+                    loading="lazy"
                     className="video-thumb-preview-media"
                   />
+                ) : (
+                  v.videoType === 'mp4' && (
+                    <video
+                      src={v.videoUrl}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="video-thumb-preview-media"
+                    />
+                  )
                 )}
                 <div className="video-thumb-pattern" />
 

@@ -1,16 +1,57 @@
 /**
  * Video Catalog & Motion Showcase
- * Contains Muhammad Bilal Faisal's video productions, CGI simulations, and official promo demos.
+ * Contains Muhammad Bilal Faisal's AI-generated films, commercial promos, CGI simulations, and VFX productions.
  */
 
 export const videoCategories = [
   "All",
+  "AI Short Film",
   "Promo & Motion",
   "Science & Simulation",
   "Cosmic & VFX",
 ];
 
 export const videos = [
+  {
+    id: "the-last-human",
+    title: "The Last Human (BILAL_01) — AI Sci-Fi Short Film",
+    category: "AI Short Film",
+    description:
+      "Cinematic AI-generated sci-fi short film featuring Urdu/Hindi voiceover, holographic AI reveal, cybernetic visual effects, and a plot twist discovering the last preserved human memory inside a simulation.",
+    duration: "01:45",
+    date: "Nov 2026",
+    badge: "AI Short Film",
+    tech: ["AI Cinema", "Sci-Fi VFX", "Urdu Voiceover", "Storytelling"],
+    videoType: "mp4",
+    videoUrl: "./videos/the-last-human.mp4",
+    embedUrl: "./videos/the-last-human.mp4",
+    posterUrl: "./videos/thumbs/the-last-human.jpg",
+    thumbnailGradient: "linear-gradient(135deg, #061321 0%, #0e7490 50%, #030305 100%)",
+    accentColor: "#38bdf8",
+    featured: true,
+    githubUrl: "https://github.com/BilalFaisaldev",
+    liveUrl: null,
+  },
+  {
+    id: "infotaxsquare-irs-warning",
+    title: "InfoTaxSquare — Tribal Tax Credits IRS Warning",
+    category: "Promo & Motion",
+    description:
+      "Commercial AI-produced corporate awareness and explainer video for InfoTaxSquare.com, warning businesses about fake transferable tax credit scams with realistic AI presenter visuals and kinetic callouts.",
+    duration: "00:30",
+    date: "Sep 2026",
+    badge: "Commercial AI Video",
+    tech: ["AI Presenter", "Corporate Explainer", "Motion Graphics", "Captions"],
+    videoType: "mp4",
+    videoUrl: "./videos/infotaxsquare-irs-warning.mp4",
+    embedUrl: "./videos/infotaxsquare-irs-warning.mp4",
+    posterUrl: "./videos/thumbs/infotaxsquare-irs-warning.jpg",
+    thumbnailGradient: "linear-gradient(135deg, #0c192c 0%, #1d4ed8 50%, #030305 100%)",
+    accentColor: "#60a5fa",
+    featured: true,
+    githubUrl: "https://github.com/BilalFaisaldev",
+    liveUrl: null,
+  },
   {
     id: "syncscope-promo",
     title: "SyncScope — Product Demo & Official Launch Promo",
@@ -24,11 +65,12 @@ export const videos = [
     videoType: "mp4",
     videoUrl: "./videos/syncscope-promo.mp4",
     embedUrl: "./videos/syncscope-promo.mp4",
+    posterUrl: "./videos/thumbs/syncscope-promo.jpg",
     thumbnailGradient: "linear-gradient(135deg, #091b2c 0%, #0369a1 50%, #030305 100%)",
     accentColor: "#00e5ff",
     featured: true,
     githubUrl: "https://github.com/BilalFaisaldev",
-    liveUrl: null,
+    liveUrl: "https://www.syncscope.site",
   },
   {
     id: "earth-stopped-spinning",
@@ -43,6 +85,7 @@ export const videos = [
     videoType: "mp4",
     videoUrl: "./videos/Earth_Stopped_Spinning_final.mp4",
     embedUrl: "./videos/Earth_Stopped_Spinning_final.mp4",
+    posterUrl: "./videos/thumbs/earth-stopped-spinning.jpg",
     thumbnailGradient: "linear-gradient(135deg, #1b0a2a 0%, #6b21a8 50%, #030305 100%)",
     accentColor: "#d946ef",
     featured: true,
@@ -62,6 +105,7 @@ export const videos = [
     videoType: "mp4",
     videoUrl: "./videos/sooraj-bujhna.mp4",
     embedUrl: "./videos/sooraj-bujhna.mp4",
+    posterUrl: "./videos/thumbs/sooraj-bujhna.jpg",
     thumbnailGradient: "linear-gradient(135deg, #2e0d00 0%, #c2410c 50%, #030305 100%)",
     accentColor: "#f97316",
     featured: true,
