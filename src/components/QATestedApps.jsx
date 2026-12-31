@@ -105,8 +105,11 @@ export default function QATestedApps({ limit = null }) {
           <div className="search-input-wrap">
             <Search className="search-icon-inside" />
             <input
+              id="qa-search-input"
+              name="qa-search"
               type="text"
-              placeholder="Search tested sites, tools, or QA type..."
+              aria-label="Search tested websites and apps"
+              placeholder="Search sites, tools, or QA..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -196,16 +199,18 @@ export default function QATestedApps({ limit = null }) {
               <div className="qa-nda-icon">
                 <ShieldCheck size={22} />
               </div>
-              <span className="work-category-badge" style={{ marginBottom: 0 }}>
-                CLIENT &amp; NDA BUILDS
-              </span>
-              <h3 className="work-title" style={{ marginTop: '0.25rem' }}>
-                Need QA for Your Website or App?
-              </h3>
-              <p className="work-desc" style={{ marginBottom: '0.75rem' }}>
-                Additional private client dashboards and staging builds are tested under NDA. Reach
-                out for a live QA audit, bug report sample, or Playwright regression setup.
-              </p>
+              <div className="qa-nda-copy">
+                <span className="work-category-badge" style={{ marginBottom: 0 }}>
+                  CLIENT &amp; NDA BUILDS
+                </span>
+                <h3 className="work-title" style={{ marginTop: '0.1rem' }}>
+                  Need QA for Your Website or App?
+                </h3>
+                <p className="work-desc" style={{ marginBottom: 0 }}>
+                  Additional private client dashboards and staging builds are tested under NDA. Reach
+                  out for a live QA audit, bug report sample, or Playwright regression setup.
+                </p>
+              </div>
               <Link to="/contact" className="pro-btn-secondary">
                 <span>Request QA Audit</span>
                 <ArrowRight size={14} />

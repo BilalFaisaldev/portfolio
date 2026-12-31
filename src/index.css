@@ -180,15 +180,17 @@ nav.site-navbar {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: 1.15rem;
+  min-width: 0;
 }
 
 .nav-links a {
   color: var(--text);
   text-decoration: none;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
   position: relative;
   transition: color 0.3s;
   display: inline-flex;
@@ -3249,7 +3251,8 @@ h1, h2, h3, h4, .section-title, .work-title, .b-title, .avatar-name {
   backdrop-filter: blur(16px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
   border-bottom: 1px solid var(--border) !important;
-  padding: 0.9rem clamp(1.25rem, 5vw, 4rem) !important;
+  padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem) !important;
+  gap: 1.5rem !important;
 }
 
 .logo-badge {
@@ -3258,6 +3261,8 @@ h1, h2, h3, h4, .section-title, .work-title, .b-title, .avatar-name {
   font-size: 1rem !important;
   letter-spacing: -0.02em !important;
   color: var(--text) !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
 }
 
 .logo-badge span {
@@ -4523,6 +4528,8 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--text-secondary);
@@ -5168,15 +5175,47 @@ html[data-theme="minecraft"] .video-coming-soon-icon {
 }
 
 .qa-nda-card {
+  grid-column: 1 / -1;
   border-style: dashed !important;
   justify-content: center;
 }
 
 .qa-nda-inner {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.qa-nda-inner .qa-nda-icon {
+  flex-shrink: 0;
+}
+
+.qa-nda-copy {
+  flex: 1 1 320px;
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.7rem;
+  gap: 0.45rem;
+}
+
+@media (max-width: 1320px) {
+  .nav-links {
+    gap: 0.85rem;
+  }
+  .nav-links a {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.5px;
+  }
+}
+
+.nav-cmdk-btn,
+.nav-terminal-btn,
+.nav-cv-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .qa-nda-icon {

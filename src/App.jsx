@@ -165,7 +165,7 @@ export default function App() {
                 <div className="pro-page-wrap">
                   <Capabilities />
                   <QAStandards />
-                  <QATestedApps limit={3} />
+                  <QATestedApps limit={4} />
                 </div>
               }
             />
