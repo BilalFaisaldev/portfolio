@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Videos from './components/Videos';
 import Capabilities from './components/Capabilities';
 import QAStandards from './components/QAStandards';
+import QATestedApps from './components/QATestedApps';
 import Journey from './components/Journey';
 import About from './components/About';
 import Contact from './components/Contact';
@@ -151,11 +152,20 @@ export default function App() {
               }
             />
             <Route
+              path="/qa"
+              element={
+                <div className="pro-page-wrap">
+                  <QATestedApps />
+                </div>
+              }
+            />
+            <Route
               path="/capabilities"
               element={
                 <div className="pro-page-wrap">
                   <Capabilities />
                   <QAStandards />
+                  <QATestedApps limit={3} />
                 </div>
               }
             />

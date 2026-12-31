@@ -81,6 +81,17 @@ export default function CommandPalette({ isOpen, onClose, onOpenTerminal, onCopy
         },
       },
       {
+        id: 'nav-qa-tested',
+        group: 'Pages',
+        label: 'Go to QA Tested Websites & Apps',
+        hint: '/qa',
+        icon: ShieldCheck,
+        action: () => {
+          navigate('/qa');
+          onClose();
+        },
+      },
+      {
         id: 'nav-about',
         group: 'Pages',
         label: 'Go to About & Journey Page',

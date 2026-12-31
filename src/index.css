@@ -4964,3 +4964,309 @@ html[data-theme="minecraft"] .video-coming-soon-icon {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ==========================================================================
+   QA TESTED WEBSITES & APPS LOG
+   ========================================================================== */
+
+#qa-tested {
+  margin-top: 4.5rem;
+}
+
+.pro-page-wrap > #qa-tested {
+  margin-top: 0;
+}
+
+.qa-tested-subtitle {
+  max-width: 720px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin: -0.75rem 0 1.85rem;
+}
+
+.qa-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.qa-summary-item {
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.qa-summary-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.qa-summary-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.qa-tested-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.qa-tested-card {
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qa-tested-card:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.04);
+}
+
+.qa-tested-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.qa-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+  padding: 0.22rem 0.55rem;
+}
+
+.qa-tested-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.qa-tested-heading .work-title {
+  margin: 0;
+}
+
+.qa-tested-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.qa-meta-dot {
+  opacity: 0.55;
+}
+
+.qa-tested-checks {
+  margin-top: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qa-tested-checks li {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.qa-tested-checks li svg {
+  margin-top: 2px;
+  color: #ffffff;
+}
+
+.qa-tested-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.qa-type-pill {
+  color: #000000 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  font-weight: 600;
+}
+
+.qa-tested-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qa-domain-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.qa-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.qa-visit-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.qa-private-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.7rem;
+  border-radius: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.qa-nda-card {
+  border-style: dashed !important;
+  justify-content: center;
+}
+
+.qa-nda-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.qa-nda-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.qa-empty-box {
+  grid-column: 1 / -1;
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+}
+
+/* Minecraft Edition overrides for QA Tested Websites & Apps */
+html[data-theme="minecraft"] .qa-summary-item,
+html[data-theme="minecraft"] .qa-tested-card,
+html[data-theme="minecraft"] .qa-empty-box {
+  border-radius: 0px !important;
+  background: #21202b !important;
+  border: 2px solid #000000 !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.14),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    5px 5px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .qa-summary-val {
+  color: #80ff20 !important;
+  text-shadow: 2px 2px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .qa-tested-card:hover {
+  border-color: #52a535 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.2),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.65),
+    7px 7px 0 #000000 !important;
+}
+
+html[data-theme="minecraft"] .qa-status-pill,
+html[data-theme="minecraft"] .qa-nda-icon,
+html[data-theme="minecraft"] .qa-private-pill {
+  border-radius: 0px !important;
+  border-color: #52a535 !important;
+  color: #80ff20 !important;
+}
+
+html[data-theme="minecraft"] .qa-type-pill,
+html[data-theme="minecraft"] .qa-visit-btn {
+  border-radius: 0px !important;
+  background: #3c8527 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: inset 2px 2px 0 #6bc349, inset -2px -2px 0 #2a641c !important;
+}
+
+html[data-theme="minecraft"] .qa-tested-checks li svg {
+  color: #80ff20 !important;
+}
+
+@media (max-width: 960px) {
+  .qa-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qa-tested-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .qa-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .qa-summary-item {
+    padding: 0.85rem;
+  }
+  .qa-tested-card {
+    padding: 1.25rem;
+  }
+}
